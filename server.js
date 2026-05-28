@@ -65,12 +65,19 @@ setInterval(() => {
 
 app.get('/api/ready', (req, res) => res.json({ ready }));
 
+// Flags para evitar bloqueo de YouTube en servidores cloud
+const YT_BYPASS = [
+  '--extractor-args', 'youtube:player_client=android,web',
+  '--user-agent', 'Mozilla/5.0 (Linux; Android 12; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Mobile Safari/537.36',
+  '--no-warnings',
+];
+
 app.get('/api/info', async (req, res) => {
   if (!ready) return res.status(503).json({ error: 'Servidor iniciando, espera un momento...' });
   const { url } = req.query;
   if (!url) return res.status(400).json({ error: 'URL requerida' });
   try {
-    const raw = await ytDlp.execPromise([url, '--dump-json', '--no-playlist']);
+    const raw = await ytDlp.execPromise([url, '--dump-json', '--no-playlist', ...YT_BYPASS]);
     const data = JSON.parse(raw);
     const resolutions = [...new Set(
       (data.formats || [])
@@ -89,7 +96,10 @@ app.get('/api/info', async (req, res) => {
     });
   } catch (err) {
     console.error('Info error:', err.message);
-    res.status(400).json({ error: 'No se pudo obtener el video. Verifica el link.' });
+    const msg = err.message?.includes('Sign in') || err.message?.includes('bot')
+      ? 'YouTube está bloqueando la solicitud. Intenta de nuevo en unos segundos.'
+      : 'No se pudo obtener el video. Verifica el link.';
+    res.status(400).json({ error: msg });
   }
 });
 
@@ -105,12 +115,12 @@ app.get('/api/download', async (req, res) => {
   const tmpFile = path.join(os.tmpdir(), fileId);
   const filename = sanitize(title || 'video') + '.' + ext;
 
-  // Flags comunes para acelerar la descarga
   const speedFlags = [
-    '--concurrent-fragments', '5',   // descarga 5 fragmentos en paralelo
+    '--concurrent-fragments', '5',
     '--retries', '3',
     '--fragment-retries', '3',
     '--no-playlist',
+    ...YT_BYPASS,
   ];
 
   let args;
