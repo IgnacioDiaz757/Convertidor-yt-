@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convertidor YouTube MP3 / MP4</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="dot-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="header-eyebrow">
+        <span class="live-dot"></span> Arbtech Tools
+      </div>
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+      </div>
+      <h1>YouTube Converter</h1>
+      <p>Descarga videos como MP3 o MP4 en la calidad que elijas</p>
+      <div class="format-badges">
+        <span>MP3</span>
+        <span>MP4</span>
+        <span>4K Ultra HD</span>
+        <span>1080p HD</span>
+        <span>320 kbps</span>
+        <span>Sin registro</span>
+        <span>Gratis</span>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-box">
+      <div class="input-group">
+        <svg class="yt-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.54C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/>
+          <polygon points="9.75,15.02 15.5,12 9.75,8.98" fill="#0d0d1a"/>
+        </svg>
+        <input type="text" id="urlInput" placeholder="Pega aquí el link de YouTube..." autocomplete="off" spellcheck="false" />
+        <button id="searchBtn" onclick="fetchInfo()">
+          <span id="searchBtnText">Buscar</span>
+          <div id="searchSpinner" class="btn-spinner hidden"></div>
+        </button>
+      </div>
+    </div>
+
+    <div id="errorMsg" class="error-msg hidden"></div>
+
+    <!-- Cómo funciona (visible sólo cuando no hay video cargado) -->
+    <div class="how-it-works" id="howItWorks">
+      <div class="hiw-step">
+        <div class="hiw-num">01</div>
+        <div class="hiw-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="26" height="26">
+            <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/>
+          </svg>
+        </div>
+        <h3>Pega el link</h3>
+        <p>Copia la URL de cualquier video de YouTube y pégala arriba</p>
+      </div>
+      <div class="hiw-connector">
+        <svg viewBox="0 0 40 12" fill="none" width="40" height="12">
+          <path d="M0 6h34M28 1l6 5-6 5" stroke="url(#arrowGrad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="arrowGrad" x1="0" y1="0" x2="40" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6c5ce7"/>
+              <stop offset="100%" stop-color="#a29bfe"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="hiw-step">
+        <div class="hiw-num">02</div>
+        <div class="hiw-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="26" height="26">
+            <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
+            <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+            <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/>
+            <line x1="17" y1="16" x2="23" y2="16"/>
+          </svg>
+        </div>
+        <h3>Elige la calidad</h3>
+        <p>MP3 o MP4 desde 128 kbps hasta 4K Ultra HD</p>
+      </div>
+      <div class="hiw-connector">
+        <svg viewBox="0 0 40 12" fill="none" width="40" height="12">
+          <path d="M0 6h34M28 1l6 5-6 5" stroke="url(#arrowGrad2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="arrowGrad2" x1="0" y1="0" x2="40" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#a29bfe"/>
+              <stop offset="100%" stop-color="#e056fd"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="hiw-step">
+        <div class="hiw-num">03</div>
+        <div class="hiw-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="26" height="26">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+            <polyline points="7,10 12,15 17,10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </div>
+        <h3>Descarga</h3>
+        <p>El archivo se guarda directo en tu equipo en segundos</p>
+      </div>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="stats-bar" id="statsBar">
+      <div class="stat-item">
+        <span class="stat-value">4K</span>
+        <span class="stat-label">Resolución máx.</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <span class="stat-value">320</span>
+        <span class="stat-label">kbps audio</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <span class="stat-value">MP3 & MP4</span>
+        <span class="stat-label">Formatos</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <span class="stat-value">100%</span>
+        <span class="stat-label">Gratis</span>
+      </div>
+    </div>
+
+    <!-- Video card -->
+    <div id="videoCard" class="video-card hidden">
+      <div class="video-info">
+        <img id="thumbnail" src="" alt="Miniatura" />
+        <div class="video-details">
+          <h2 id="videoTitle"></h2>
+          <p id="videoAuthor"></p>
+          <div class="video-meta">
+            <span id="videoDuration"></span>
+            <span id="videoViews"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="format-tabs">
+        <button class="tab-btn active" data-tab="mp3" onclick="switchTab('mp3')">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+          </svg>
+          MP3 · Audio
+        </button>
+        <button class="tab-btn" data-tab="mp4" onclick="switchTab('mp4')">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17">
+            <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
+          </svg>
+          MP4 · Video
+        </button>
+      </div>
+
+      <div class="tab-pane" id="pane-mp3">
+        <p class="quality-label">Calidad de audio</p>
+        <div class="quality-grid">
+          <label class="quality-option selected">
+            <input type="radio" name="mp3q" value="320K" checked>
+            <div class="quality-card">
+              <span class="q-main">320 kbps</span>
+              <span class="q-sub">Máxima calidad</span>
+              <span class="q-badge">Mejor</span>
+            </div>
+          </label>
+          <label class="quality-option">
+            <input type="radio" name="mp3q" value="192K">
+            <div class="quality-card">
+              <span class="q-main">192 kbps</span>
+              <span class="q-sub">Alta calidad</span>
+            </div>
+          </label>
+          <label class="quality-option">
+            <input type="radio" name="mp3q" value="128K">
+            <div class="quality-card">
+              <span class="q-main">128 kbps</span>
+              <span class="q-sub">Estándar</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="tab-pane hidden" id="pane-mp4">
+        <p class="quality-label">Calidad de video</p>
+        <div class="quality-grid" id="mp4Grid"></div>
+      </div>
+
+      <button class="download-btn" id="downloadBtn" onclick="startDownload()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+          <polyline points="7,10 12,15 17,10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Descargar
+      </button>
+    </div>
+
+    <p class="author">Hecho por Ignacio Diaz</p>
+
+    <div class="features">
+      <div class="feature">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Sin registro
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Rápido y gratis
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Múltiples calidades
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay de descarga -->
+  <div id="downloadOverlay" class="download-overlay hidden">
+    <div class="overlay-backdrop" onclick="cancelDownload()"></div>
+    <div class="overlay-card">
+      <div class="overlay-anim-wrap">
+        <div class="pulse-ring r1"></div>
+        <div class="pulse-ring r2"></div>
+        <div class="icon-circle">
+          <div class="waveform" id="waveform">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+      <div class="overlay-info">
+        <h3 id="overlayTitle">Procesando...</h3>
+        <p id="overlayStatus">Iniciando...</p>
+      </div>
+      <div class="progress-section">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-stats">
+          <span id="progressPercent">0%</span>
+          <span id="progressSpeed"></span>
+          <span id="progressEta"></span>
+        </div>
+      </div>
+      <p class="overlay-note" id="overlayNote">No cierres esta ventana</p>
+      <div class="success-state hidden" id="successState">
+        <div class="success-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" width="30" height="30">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <p class="success-text">¡Descarga completada!</p>
+        <p class="success-sub">Revisa tu carpeta de Descargas</p>
+      </div>
+      <button class="cancel-btn" id="cancelBtn" onclick="cancelDownload()">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- CTA QR Generator -->
+  <a href="https://generador-qr-arbtech.vercel.app/" target="_blank" rel="noopener noreferrer" class="qr-cta">
+    <div class="qr-cta-glow"></div>
+    <div class="qr-icon-wrap">
+      <svg viewBox="0 0 24 24" fill="none" width="30" height="30">
+        <rect x="3" y="3" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="14" y="3" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="5.2" y="5.2" width="2.6" height="2.6" rx="0.4" fill="currentColor"/>
+        <rect x="16.2" y="5.2" width="2.6" height="2.6" rx="0.4" fill="currentColor"/>
+        <rect x="5.2" y="16.2" width="2.6" height="2.6" rx="0.4" fill="currentColor"/>
+        <rect x="14" y="14" width="1.8" height="1.8" fill="currentColor"/>
+        <rect x="16.5" y="14" width="1.8" height="1.8" fill="currentColor"/>
+        <rect x="19" y="14" width="1.8" height="1.8" fill="currentColor"/>
+        <rect x="14" y="16.5" width="1.8" height="1.8" fill="currentColor"/>
+        <rect x="19" y="16.5" width="1.8" height="1.8" fill="currentColor"/>
+        <rect x="16.5" y="19" width="1.8" height="1.8" fill="currentColor"/>
+        <rect x="14" y="19" width="1.8" height="1.8" fill="currentColor"/>
+      </svg>
+    </div>
+    <p class="qr-cta-question">¿Necesitas generar un QR?</p>
+    <span class="qr-cta-btn">Ingresa aquí <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
