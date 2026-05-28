@@ -5,25 +5,46 @@ const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
+const { execSync } = require('child_process');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.static(path.join(__dirname, 'public')));
 
 const ffmpegDir = path.dirname(ffmpegStatic);
-const binaryPath = path.join(__dirname, 'yt-dlp.exe');
 let ytDlp = null;
 let ready = false;
 
 async function init() {
-  if (!fs.existsSync(binaryPath)) {
-    console.log('Descargando yt-dlp (primera vez)...');
-    await YTDlpWrap.downloadFromGithub(binaryPath);
-    console.log('yt-dlp listo.');
+  let binaryPath;
+
+  if (process.platform === 'win32') {
+    // Windows: descarga local
+    binaryPath = path.join(__dirname, 'yt-dlp.exe');
+    if (!fs.existsSync(binaryPath)) {
+      console.log('Descargando yt-dlp para Windows...');
+      await YTDlpWrap.downloadFromGithub(binaryPath);
+    }
+  } else {
+    // Linux/Mac: busca yt-dlp instalado por pip primero
+    try {
+      binaryPath = execSync('which yt-dlp', { encoding: 'utf8' }).trim();
+      console.log('yt-dlp del sistema encontrado en:', binaryPath);
+    } catch {
+      // Fallback: descarga a /tmp
+      binaryPath = '/tmp/yt-dlp';
+      if (!fs.existsSync(binaryPath)) {
+        console.log('Descargando yt-dlp a /tmp...');
+        await YTDlpWrap.downloadFromGithub(binaryPath);
+        fs.chmodSync(binaryPath, 0o755);
+      }
+    }
   }
+
   ytDlp = new YTDlpWrap(binaryPath);
   ready = true;
+  console.log('✅ yt-dlp listo:', binaryPath);
 }
 
 function sanitize(name) {

@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: arbconverter
+    env: node
+    plan: free
+    buildCommand: npm install && pip3 install -U yt-dlp
+    startCommand: node server.js
